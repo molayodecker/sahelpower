@@ -1,4 +1,5 @@
-import { ArrowUpRight, Asterisk } from "lucide-react";
+import { Studio, Journey } from "./studio";
+import { ArrowUpRight } from "lucide-react";
 export const dynamic = "force-dynamic";
 import Image from "next/image";
 import Enquiry from "./enquiry";
@@ -13,24 +14,6 @@ function Brand() {
     </a>
   );
 }
-
-const steps = [
-  [
-    "Pick a spot",
-    "Tell us where you park in Accra and when you need a charge.",
-    "M32 57S10 37 10 24a22 22 0 0 1 44 0Q54 37 32 57ZM40 24a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
-  ],
-  [
-    "We drive to you",
-    "A technician brings a mobile charger to your parked EV.",
-    "M4 44V12h34v32H20m-12 0H4m34-24h10l12 14v10h-5m-12 0h-5M20 45a6 6 0 1 1-12 0 6 6 0 1 1 12 0m35 0a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 23h16m-16 9h7",
-  ],
-  [
-    "Get back on the road",
-    "We connect the charger and let you know when your session is complete.",
-    "M37 3 10 37h20l-6 24 30-37H34Z",
-  ],
-];
 
 const groups = [
   [
@@ -54,98 +37,84 @@ export default function Home() {
   const enabled = Boolean(process.env.ENQUIRY_WEBHOOK_URL);
   return (
     <div id="home">
-      <header className="wrap">
-        <Brand />
-        <nav>
-          <a href="#how-it-works">How it works</a>
-          <a href="#drivers">For drivers</a>
-          <a href="#fleet">For fleets</a>
-          <a href="#faq">FAQs</a>
-        </nav>
-        <a className="button" href="#contact">
-          {enabled ? "Get in touch" : "Launch info"}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-      </header>
+      <div className="night">
+        <header className="wrap">
+          <Brand />
+          <nav>
+            <a href="#how-it-works">How it works</a>
+            <a href="#drivers">For drivers</a>
+            <a href="#fleet">For fleets</a>
+            <a href="#faq">FAQs</a>
+          </nav>
+          <a className="button" href="#contact">
+            {enabled ? "Get in touch" : "Launch info"}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </header>
+      </div>
       <main>
-        <section className="hero wrap">
-          <div>
-            <div className="label">
-              <i /> Coming to Accra, Ghana
-            </div>
-            <h1>
-              EV charging,
-              <br />
-              <span>
-                delivered.
-                <svg viewBox="0 0 400 25" aria-hidden="true">
-                  <path
-                    d="M4 19Q156 -3 396 12Q228 9 89 23"
-                    fill="none"
-                    stroke="#b0df00"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h1>
-            <p>
-              We bring the charger to your electric vehicle. At home, at work or
-              wherever you park.
-            </p>
-            <div className="actions">
-              <a className="button" href={enabled ? "#contact" : "#partners"}>
-                {enabled ? "Join the waitlist" : "Explore services"}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a href="#how-it-works">How it works ↓</a>
-            </div>
-          </div>
-          <Image
-            priority
-            unoptimized
-            className="van"
-            src="/dispatch.svg"
-            width={660}
-            height={520}
-            alt="A Sahel Power charging van driving through Accra"
-          />
-        </section>
-        <section id="how-it-works" className="dark">
-          <div className="wrap block">
-            <h2>
-              How it works <em><Asterisk size="1em" aria-hidden="true" /></em>
-            </h2>
-            <div className="grid">
-              {steps.map(([title, body, path], index) => (
-                <article key={title}>
-                  <div className="row">
-                    <svg
-                      width="60"
-                      height="60"
-                      viewBox="0 0 64 64"
-                      stroke="currentColor"
-                      strokeWidth="4"
+        <section className="night">
+          <div className="hero wrap">
+            <div>
+              <div className="label">
+                <i /> Coming to Accra, Ghana
+              </div>
+              <h1>
+                You park.
+                <br />
+                <span>
+                  We charge.
+                  <svg viewBox="0 0 400 25" aria-hidden="true">
+                    <path
+                      d="M4 19Q156 -3 396 12Q228 9 89 23"
                       fill="none"
-                      strokeLinejoin="round"
+                      stroke="#b0df00"
+                      strokeWidth="7"
                       strokeLinecap="round"
-                      aria-hidden="true"
-                    >
-                      <path d={path} />
-                    </svg>
-                    0{index + 1}
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
+                    />
+                  </svg>
+                </span>
+              </h1>
+              <p>
+                Mobile EV charging for Accra. We’ll bring power to your parking
+                spot, from a single car to a whole fleet.
+              </p>
+              <div className="actions">
+                <a className="button" href={enabled ? "#contact" : "#partners"}>
+                  {enabled ? "Join the waitlist" : "Explore services"}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+                <a href="#how-it-works">How it works ↓</a>
+              </div>
             </div>
+            <Studio />
           </div>
         </section>
+        <Journey />
         <section className="wrap block" id="partners">
-          <h2>Where do you park?</h2>
+          <h2>One car or a whole car park?</h2>
           {groups.map(([id, name, body]) => (
             <div key={id} id={id} className="group">
+              <svg className="stamp" viewBox="0 0 100 76" aria-hidden="true">
+                <path
+                  fill="#c8ff00"
+                  d="M8 44Q11 14 58 7T92 48Q74 76 29 68T8 44"
+                />
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d={
+                    id === "drivers"
+                      ? "M14 51V38L24 34L35 19H62L76 34L86 38V51H76M55 51H36M24 34H76M48 19V34M37 51a10 10 0 1 1-20 0 10 10 0 0 1 20 0M76 51a10 10 0 1 1-20 0 10 10 0 0 1 20 0M78 23l10-9M82 29l12-2"
+                      : id === "fleet"
+                        ? "M14 49V17H56V49H33M56 26H72L86 41V50H79M61 50H56M65 28V40H84M33 50a9 9 0 1 1-18 0 9 9 0 0 1 18 0M79 50a9 9 0 1 1-18 0 9 9 0 0 1 18 0M4 27H36M7 36H28"
+                        : "M11 60H89M20 60V20L56 9V60M56 26H78V60M30 28V34M43 26V32M30 44V50M43 42V48M66 35V40M66 48V53M7 18L15 22M10 9L19 15"
+                  }
+                />
+              </svg>
               <h3>{name}</h3>
               <p>{body}</p>
               {enabled && (
