@@ -1,3 +1,4 @@
+import { ChargingOptions, DriverBenefits } from "./charging";
 import { Journey } from "./journey";
 import { Studio } from "./studio";
 import { ArrowUpRight } from "lucide-react";
@@ -50,6 +51,7 @@ export default function Home() {
           <Brand />
           <nav>
             <a href="#visit">How it works</a>
+            <a href="#charging">Charging options</a>
             <a href="#van">Our van</a>
             <a href="#faq">FAQs</a>
           </nav>
@@ -77,6 +79,7 @@ export default function Home() {
         </div>
       </section>
       <Journey />
+      <ChargingOptions />
       <section id="van">
         <div className="wrap split">
           <div>
@@ -94,6 +97,7 @@ export default function Home() {
           <Studio />
         </div>
       </section>
+      <DriverBenefits />
       <section className="wrap split" id="faq">
         <div>
           <div className="caption">Before we launch</div>
