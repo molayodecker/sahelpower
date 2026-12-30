@@ -166,6 +166,10 @@ export function mountVan(canvas: HTMLCanvasElement) {
       canvas.clientWidth * Math.min(devicePixelRatio, 2),
     );
     renderer.setSize(width, (width * 5.3) / 7.3, false);
+    if (!visible) {
+      van.rotation.y = angle;
+      renderer.render(scene, camera);
+    }
     render();
   });
   const observer = new IntersectionObserver(([entry]) => {

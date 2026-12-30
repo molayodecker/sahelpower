@@ -1,13 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function Enquiry({ enabled }: { enabled: boolean }) {
   const [state, setState] = useState("ready");
-  const [interest, setInterest] = useState("drivers");
-  useEffect(() => {
-    const id = new URLSearchParams(location.search).get("interest");
-    if (id && ["drivers", "fleet", "businesses"].includes(id)) setInterest(id);
-  }, []);
   if (!enabled)
     return (
       <div className="notice">
@@ -54,18 +49,7 @@ export default function Enquiry({ enabled }: { enabled: boolean }) {
           maxLength={254}
         />
       </label>
-      <label>
-        Interested in
-        <select
-          value={interest}
-          onChange={(e) => setInterest(e.target.value)}
-          name="interest"
-        >
-          <option value="drivers">Personal charging</option>
-          <option value="fleet">Fleet charging</option>
-          <option value="businesses">Property partnership</option>
-        </select>
-      </label>
+      <input type="hidden" name="interest" value="drivers" />
       <label>
         Neighbourhood or site details
         <textarea required name="details" maxLength={1000} />

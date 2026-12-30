@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./mobile.css";
 
 const siteDescription =
-  "Sahel Power is developing mobile EV charging for drivers, fleets, and businesses in Ghana. Charging comes to the vehicle.";
+  "Sahel Power is developing mobile EV charging for drivers in Accra, Ghana. Charging comes to the vehicle.";
 
-const ogImage = "/images/sahel-power-ev-service-accra-hero.jpg";
+const ogImage = "/images/real/sahel-power-step-request-accra.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

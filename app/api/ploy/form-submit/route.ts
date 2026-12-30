@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     name.length > 100 ||
     email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    !["drivers", "fleet", "businesses"].includes(interest)
+    interest !== "drivers"
   ) {
     return Response.json({ ok: false }, { status: 400 });
   }

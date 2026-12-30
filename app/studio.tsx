@@ -96,68 +96,76 @@ export function Studio() {
 }
 const scenes = [
   [
-    "Park",
-    "Leave the car where it is.",
-    "At your flat in East Legon or outside the office in Airport City? You’ll share your parking spot, vehicle model and a time that works for you.",
-    "ai-sahel-request-phone-accra-260929151400.webp",
+    "Choose a spot",
+    "Tell us where you’ll be parked and when you need to leave. We’ll check your vehicle and confirm a time and price before we set off.",
+    "audiences-parking",
+    "A driver and technician beside a parked EV",
+    "74%",
   ],
   [
-    "Meet",
-    "We’ll find your bay.",
-    "Our team will check connector compatibility and site access before dispatch. Let us know about security gates, visitor parking and any height limits.",
-    "sahel-power-step-dispatch-accra.jpg",
+    "Meet at your car",
+    "We’ll call when we arrive. Show us your parking space and unlock the charging port. We’ll take it from there.",
+    "step-charge",
+    "A driver watches a Sahel technician at the rear charging port",
+    "86%",
   ],
   [
-    "Charge",
-    "Carry on with your day.",
-    "Once we meet at the car, a technician will connect the charger and monitor the session. We’ll let you know when it’s time to unplug.",
-    "ai-sahel-ev-charging-closeup-260929151415.webp",
+    "Get on with your day",
+    "Head back to your desk or upstairs to your flat. Our technician will stay with the car, disconnect the cable and let you know when it’s ready.",
+    "step-dispatch",
+    "A technician fitting the connector to the car",
+    "81%",
   ],
 ];
 export function Journey() {
-  const [current, select] = useState(0);
-  const [, title, body, src] = scenes[current];
+  const [active, setActive] = useState(0);
+  const [, , photo, alt, x] = scenes[active];
   return (
-    <section className="wrap visit" id="how-it-works">
-      <div className="photo">
-        <Image
-          key={src}
-          src={"/images/" + src}
-          fill
-          sizes="(max-width:760px) 90vw, 44vw"
-          alt=""
-        />
-        <b>Accra, GH</b>
-        <svg viewBox="0 0 155 100" aria-hidden="true">
-          <path
-            d="M4 32Q109 -8 121 25T71 30Q46 61 136 80L111 57M136 80L101 92"
-            fill="none"
-            stroke="#c8ff00"
-            strokeWidth="8"
-            strokeLinecap="round"
+    <section className="visit wrap" id="visit">
+      <h2>How a visit works</h2>
+      <div className="sequence">
+        <div className="shot">
+          <Image
+            key={photo}
+            fill
+            unoptimized
+            style={{ objectPosition: x + " center" }}
+            src={"/images/real/sahel-power-" + photo + "-accra.jpg"}
+            alt={alt}
           />
-        </svg>
-      </div>
-      <div>
-        <div className="kicker">How a visit works</div>
-        <div className="choices">
-          {scenes.map(([name], i) => (
+          <div className="counter">0{active + 1} / 03</div>
+          <div className="arrows">
             <button
-              key={name}
-              aria-pressed={current === i}
-              onClick={() => select(i)}
+              aria-label="Previous step"
+              onClick={() => setActive((active + 2) % 3)}
             >
-              0{i + 1} {name}
+              <ArrowLeft />
             </button>
+            <button
+              aria-label="Next step"
+              onClick={() => setActive((active + 1) % 3)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
+        <div className="steps">
+          {scenes.map(([name, body], i) => (
+            <article key={name}>
+              <button
+                aria-expanded={active === i}
+                aria-controls={"step" + i}
+                onClick={() => setActive(i)}
+              >
+                <small>0{i + 1}</small>
+                {name}
+              </button>
+              <p id={"step" + i} hidden={active !== i}>
+                {body}
+              </p>
+            </article>
           ))}
         </div>
-        <div aria-live="polite">
-          <h2>{title}</h2>
-          <p>{body}</p>
-        </div>
-        <button className="next" onClick={() => select((current + 1) % 3)}>
-          {current === 2 ? "Start again" : "Next step"} <ArrowRight />
-        </button>
       </div>
     </section>
   );
