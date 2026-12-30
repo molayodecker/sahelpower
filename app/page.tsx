@@ -19,15 +19,15 @@ function Brand() {
 
 const questions = [
   [
-    "Can I book a visit today?",
-    "We’re preparing to launch in Accra. Booking isn’t open yet. We’ll publish the first neighbourhoods and prices here before taking requests.",
+    "How do I confirm a visit?",
+    "Share your location, car model and preferred time. We’ll check availability and quote a price. Your visit is confirmed only once we agree on a time and price.",
   ],
   [
-    "What if I live in a flat?",
+    "Can I charge at my flat?",
     "You won’t need a wall charger. You’ll need a parking space the van can reach and permission for the technician to enter. Share any gate or height restrictions when you book.",
   ],
   [
-    "Will you be able to charge my car?",
+    "Can you charge my car?",
     "We’ll check your EV model and charging port before confirming a visit. If you’re unsure which connector you use, a photo of the port will help.",
   ],
   [
@@ -36,7 +36,13 @@ const questions = [
   ],
 ];
 export default function Home() {
-  const enabled = Boolean(process.env.ENQUIRY_WEBHOOK_URL);
+  // Temporary shared line until Sahel has a dedicated WhatsApp number.
+  const temporaryLine = "233246326939";
+  const phone = process.env.SAHEL_WHATSAPP_NUMBER?.replace(/[^0-9]/g, "") || "";
+  const whatsapp = phone.match(/^[1-9]\d{7,14}$/) ? phone : temporaryLine;
+  const enabled =
+    process.env.SAHEL_CONTACT_MODE === "webhook" &&
+    Boolean(process.env.ENQUIRY_WEBHOOK_URL);
   return (
     <main id="home">
       <section className="cover">
@@ -55,9 +61,8 @@ export default function Home() {
             <a href="#van">Our van</a>
             <a href="#faq">FAQs</a>
           </nav>
-          <a className="launch" href={enabled ? "#contact" : "#faq"}>
-            {enabled ? "Join the waitlist" : "Launch details"}{" "}
-            <ArrowUpRight size={18} />
+          <a className="requestLink" href="#contact">
+            Request a charge <ArrowUpRight size={18} />
           </a>
         </header>
         <div className="intro wrap">
@@ -69,12 +74,9 @@ export default function Home() {
             <br />
             station.
           </h1>
-          <p>
-            Mobile EV charging at your home or office, coming soon to Accra.
-          </p>
-          <a className="cta" href={enabled ? "#contact" : "#visit"}>
-            {enabled ? "Join the waitlist" : "See how it works"}{" "}
-            <ArrowUpRight />
+          <p>We bring mobile EV charging to your home or office in Accra.</p>
+          <a className="cta" href="#contact">
+            Request a charge <ArrowUpRight />
           </a>
         </div>
       </section>
@@ -100,7 +102,7 @@ export default function Home() {
       <DriverBenefits />
       <section className="wrap split" id="faq">
         <div>
-          <div className="caption">Before we launch</div>
+          <div className="caption">Before your visit</div>
           <h2>Driver FAQs</h2>
         </div>
         <div>
@@ -112,14 +114,18 @@ export default function Home() {
           ))}
         </div>
       </section>
-      {enabled && (
-        <section id="contact">
-          <div className="wrap split">
-            <h2>Where do you park in Accra?</h2>
-            <Enquiry enabled={enabled} />
+      <section id="contact">
+        <div className="wrap split">
+          <div>
+            <h2>Where’s your EV parked?</h2>
+            <p>
+              Tell us where and when you need a charge. We’ll confirm
+              availability and price before we head out.
+            </p>
           </div>
-        </section>
-      )}
+          <Enquiry enabled={enabled} whatsapp={enabled ? "" : whatsapp} />
+        </div>
+      </section>
       <footer>
         <div className="wrap">
           <Brand />

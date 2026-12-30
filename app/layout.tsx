@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./mobile.css";
 
 const siteDescription =
-  "Sahel Power is developing mobile EV charging for drivers in Accra, Ghana. Charging comes to the vehicle.";
+  "Sahel Power brings mobile EV charging to your home or office in Accra, Ghana. Request a visit and confirm the price before dispatch.";
 
 const ogImage = "/images/accra-charge.webp";
 

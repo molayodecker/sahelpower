@@ -41,7 +41,7 @@ button {
 header,
 nav,
 .brand,
-.launch,
+.requestLink,
 .cta,
 .controls,
 footer .wrap {
@@ -102,10 +102,10 @@ nav {
   gap: 36px;
 }
 nav a:hover,
-.launch:hover {
+.requestLink:hover {
   color: var(--lime);
 }
-.launch {
+.requestLink {
   gap: 8px;
   border: 1px solid #fffb;
   padding: 11px 19px;
@@ -318,7 +318,7 @@ input[type="hidden"] {
     font-size: 10px;
     letter-spacing: 4.5px;
   }
-  .launch {
+  .requestLink {
     font-size: 13px;
     padding: 10px 12px;
     gap: 4px;
@@ -398,5 +398,30 @@ input[type="hidden"] {
   }
   .intro {
     padding-top: 220px;
+  }
+}
+#contact fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+#contact p {
+  margin: 20px 0;
+}
+#contact .button {
+  padding: 16px 24px;
+  border-radius: 32px;
+}
+@media (max-width: 420px) {
+  .requestLink {
+    padding: 9px;
+    font-size: 12px;
+    gap: 2px;
+  }
+}
+@media (max-width: 1010px) {
+  nav {
+    display: none;
   }
 }

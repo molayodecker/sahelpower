@@ -12,8 +12,8 @@ export function ChargingOptions() {
       <div className="wrap">
         <h2 id="optionsTitle">Two ways to charge your EV</h2>
         <p className="lead">
-          We’re starting in Accra with mobile charging. Here’s how a visit from
-          our van compares with a fixed charger.
+          Our mobile service brings the charger to you in Accra. Here’s how it
+          compares with using a fixed charging point.
         </p>
         <div className="options">
           <article>
@@ -41,8 +41,8 @@ export function ChargingOptions() {
             <h3>Stationary charging</h3>
             <p>
               A dedicated charger stays in one spot, ready for regular use.
-              We’re exploring this for the future. It won’t be part of our Accra
-              launch.
+              Sahel Power visits use mobile equipment, so you don’t need a fixed
+              installation.
             </p>
           </article>
         </div>
