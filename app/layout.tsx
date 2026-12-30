@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
-import { Mona_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import "./ploy-facelift.css";
-
-const monaSans = Mona_Sans({
-  subsets: ["latin"],
-  variable: "--sahel-font-sans",
-  display: "swap",
-  adjustFontFallback: true,
-});
+import "./mobile.css";
 
 const siteDescription =
   "Sahel Power is developing mobile EV charging for drivers, fleets, and businesses in Ghana. Charging comes to the vehicle.";
@@ -22,7 +14,7 @@ export const metadata: Metadata = {
   title: "Sahel Power | Mobile EV charging in Ghana",
   description: siteDescription,
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/sahel.svg" },
   openGraph: {
     type: "website",
     title: "Sahel Power | Mobile EV charging in Ghana",
@@ -68,19 +60,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={monaSans.variable}>
+    <html lang="en">
       <head>
-        <link
-          rel="stylesheet"
-          href="/_ploy_static/_astro/index.BhEVVOhj.css"
-          precedence="default"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={monaSans.className}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
