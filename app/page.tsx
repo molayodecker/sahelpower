@@ -1,4 +1,5 @@
-import { Studio, Journey } from "./studio";
+import { Journey } from "./journey";
+import { Studio } from "./studio";
 import { ArrowUpRight } from "lucide-react";
 export const dynamic = "force-dynamic";
 import Image from "next/image";
@@ -42,8 +43,8 @@ export default function Home() {
           priority
           fill
           unoptimized
-          src="/images/real/sahel-power-step-request-accra.jpg"
-          alt="A technician connects a white EV while the driver waits outside her building"
+          src="/images/accra-charge.webp"
+          alt="A technician connects a white EV"
         />
         <header className="wrap">
           <Brand />

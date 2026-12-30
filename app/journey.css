@@ -1,0 +1,202 @@
+#visit {
+  background: #101110;
+  color: white;
+  padding: clamp(50px, 6vw, 105px) 0;
+}
+.visitCards {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 34px);
+}
+.visitCards article {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background: white;
+  color: #131611;
+  border-radius: 15px;
+  padding: clamp(21px, 2.25vw, 42px);
+}
+.visitCards .caption {
+  margin-bottom: 12px;
+  font-size: clamp(11px, 3.6cqw, 15px);
+}
+.visitCards h3 {
+  font-size: clamp(28px, 14cqw, 60px);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+.visitCards em {
+  color: #497100;
+  font-style: normal;
+}
+.visitCards p {
+  font-size: clamp(16px, 5.1cqw, 21px);
+  line-height: 1.45;
+}
+.visitCards .portrait {
+  color: white;
+  background: #212221;
+}
+.portrait img,
+.portrait:after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 33%;
+}
+.portrait:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    #071120af,
+    transparent 32%,
+    transparent 52%,
+    #040605f7
+  );
+}
+.locationArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  overflow: hidden;
+  margin: 0 -5cqw;
+}
+.locationArt > svg {
+  width: 100%;
+  mask-image: radial-gradient(ellipse closest-side, #000 68%, transparent 126%);
+}
+.locationArt strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  left: 28%;
+  top: 54%;
+  font-size: clamp(14px, 5cqw, 20px);
+  background: white;
+  padding: 10px 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #12161129;
+}
+.phoneArea {
+  display: grid;
+  justify-items: center;
+  padding: 4cqw 0 0;
+  overflow: hidden;
+  background: linear-gradient(transparent 65%, #eceee7);
+  border-bottom: 1px solid #ddd;
+}
+.device {
+  width: 74cqw;
+  background: linear-gradient(
+    130deg,
+    #656768,
+    #eee 12%,
+    #444 23%,
+    #999 49%,
+    #282928 74%,
+    #ddd
+  );
+  padding: 1cqw;
+  box-shadow:
+    0 0 0 1px #343535,
+    0 7px 20px #12141135;
+  border-radius: 12cqw 12cqw 0 0;
+}
+.screen {
+  background: linear-gradient(155deg, #2b3032, #101213 70%);
+  color: white;
+  border: 2cqw solid #050606;
+  border-bottom: 0;
+  border-radius: 11cqw 11cqw 0 0;
+  text-align: center;
+  padding: 3cqw 4cqw 8cqw;
+  font-size: 4cqw;
+}
+.status,
+.done,
+.wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+}
+.status i {
+  width: 20cqw;
+  height: 5.5cqw;
+  background: black;
+  border-radius: 8cqw;
+  margin: 0 2cqw 0 5cqw;
+}
+.status svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+.status svg:last-child {
+  width: 6cqw;
+  height: 6cqw;
+}
+.wordmark {
+  font-size: 3.7cqw;
+  font-weight: 800;
+  margin: 6cqw auto 4cqw;
+}
+.meter {
+  display: grid;
+  place-items: center;
+  width: 44cqw;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #171a19 84%, transparent 86%),
+    conic-gradient(#c8ff00 79.85%, #373b39 80%);
+}
+.meter strong {
+  font-size: 14cqw;
+  letter-spacing: -0.06em;
+}
+.meter small {
+  font-size: 6cqw;
+}
+.done {
+  font-size: 5cqw;
+  letter-spacing: -0.04em;
+  margin: 4cqw 0 1cqw;
+}
+.done svg {
+  width: 5cqw;
+  color: var(--lime);
+}
+.screen span {
+  color: #cdd1cc;
+}
+@media (max-width: 900px) {
+  .visitCards {
+    grid-template-columns: 1fr;
+    max-width: 490px;
+    margin: 30px auto 0;
+  }
+  .visitCards article {
+    padding: 7%;
+    gap: 20px;
+  }
+  .portrait {
+    aspect-ratio: 2/3;
+  }
+  #visit h2 {
+    max-width: 490px;
+    margin: auto;
+  }
+}

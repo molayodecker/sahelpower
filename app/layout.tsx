@@ -5,7 +5,7 @@ import "./mobile.css";
 const siteDescription =
   "Sahel Power is developing mobile EV charging for drivers in Accra, Ghana. Charging comes to the vehicle.";
 
-const ogImage = "/images/real/sahel-power-step-request-accra.jpg";
+const ogImage = "/images/accra-charge.webp";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
