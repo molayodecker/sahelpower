@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 520" fill="none" stroke="#121310" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <g id="spark" fill="#fffdf5"><path d="M0-28Q2-1 20 0Q2 2 0 28Q-2 2-20 0Q-2-2 0-28Z"/></g>
+ <g id="wheel"><circle r="46" fill="#121310"/><circle r="28" fill="#fffdf5"/><circle r="13" fill="#c8ff00"/><path d="M-7-35Q-24-33-32-17" stroke="white" stroke-width="3"/></g>
+</defs>
+<circle cx="348" cy="260" r="205" stroke="none" fill="#c8ff00"/>
+<!-- Accra skyline -->
+<path fill="#fffdf5" d="M66 375V237h25v-42h40v105h34V172h30v-18h38v150h210V206h25v-33h33v106h44v-39h46v135Z"/>
+<path d="M101 210v50m14-50v43m65-69v65m16-65v52m16-52v33m266-28h12m-12 15h12m-12 15h12"/>
+<path d="M48 375h582M21 375h11m515 16h68"/>
+<!-- palm -->
+<path d="M570 336Q593 209 549 133Q582 229 550 336Z" fill="#fffdf5"/>
+<path fill="#121310" d="M549 137Q505 79 458 139Q505 119 549 137Q490 120 485 188Q512 151 549 137Q489 124 493 61Q532 73 549 137Q540 63 598 52Q560 99 549 137Q604 74 633 135Q585 119 549 137Q614 119 611 193Q593 151 549 137Z"/>
+<path d="M558 204l12-5m-10 32 15-5m-16 36 17-5"/>
+<use href="#spark" x="260" y="91"/><use href="#spark" x="440" y="156"/><use href="#spark" x="76" y="150"/>
+<path fill="#fffdf5" d="M344 22l-53 83 40-4-14 57 69-90-42 6 27-52Z"/>
+<path d="M283 48l-19-18m136 10 18-13m-9 63 21 7M64 293H18m39 22H33"/>
+<ellipse cx="330" cy="424" rx="254" ry="16" fill="#121310"/>
+<g transform="rotate(-4 325 325)">
+ <path fill="#121310" d="M96 365h450v43H96z"/>
+ <path fill="#fffdf5" d="M77 381V239q0-35 35-35h227q32 0 32 31h63q23 0 37 18l54 75 36 14q14 5 14 21v38H77Z"/>
+ <path fill="#c8ff00" d="M371 235h63q23 0 37 18l54 75 36 14q14 5 14 21v38H371Z"/>
+ <path fill="#121310" d="M390 253h43q14 0 24 14l39 56H390Z"/>
+ <path stroke="#fffdf5" stroke-width="6" d="M410 296l25-29m-10 37 23-26"/>
+ <path d="M379 246v145h108v-57m-91 8h18M81 368h287"/>
+ <rect x="478" y="303" width="28" height="32" rx="8" fill="#fffdf5"/>
+ <rect x="545" y="355" width="30" height="15" rx="6" fill="#fffdf5"/>
+ <rect x="542" y="388" width="46" height="18" rx="6" fill="#121310"/>
+ <rect x="66" y="382" width="44" height="17" rx="6" fill="#121310"/>
+ <use href="#wheel" x="168" y="400"/><use href="#wheel" x="478" y="400"/>
+ <g fill="#121310" stroke="none" transform="translate(101 253) scale(.87)">
+ <path d="M12 45Q34 2 75 14Q90 18 104 15L64 41Q83 41 98 49Q76 86 36 76Q20 72 5 77L52 52L40 67L80 46L57 47L72 27L33 46Z"/>
+ <text x="112" y="49" font-family="Arial,sans-serif" font-weight="900" font-size="47" letter-spacing="-2">SAHEL</text>
+ <text x="115" y="78" font-family="Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="12">POWER</text></g>
+</g>
+<!-- coiled cable -->
+<path stroke-width="9" d="M75 364C-51 449 122 508 114 456S15 487 173 487Q296 485 327 453"/>
+<g transform="translate(315 438) rotate(-25)"><path d="M49 6h25m-25 17h25" stroke-width="7"/><path fill="#c8ff00" d="M0 4h22V-6h32v41H22V25H0Z"/></g>
+<path d="M598 311l25-16m-21 34 38 1m-39 14 21 10"/>
+</svg>
